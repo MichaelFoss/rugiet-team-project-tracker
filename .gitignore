@@ -1,0 +1,4 @@
+node_modules
+
+# Prisma types get generated here for client & server to share
+/shared/generated/

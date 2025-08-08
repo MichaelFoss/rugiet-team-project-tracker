@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../../shared/generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  userId        String   @id @default(uuid())
+  email         String   @unique
+  firstName     String
+  lastName      String
+  passwordHash  String
+  role          Role
+  projects      Project[] @relation("OwnerProjects")
+  tasks         Task[]    @relation("AssignedTasks")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Project {
+  projectId   String   @id @default(uuid())
+  name        String
+  description String
+  ownerUserId String
+  owner       User     @relation("OwnerProjects", fields: [ownerUserId], references: [userId])
+  tasks       Task[]   @relation("ProjectTasks")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Task {
+  taskId         String     @id @default(uuid())
+  title          String
+  description    String
+  status         TaskStatus
+  projectId      String
+  project        Project    @relation("ProjectTasks", fields: [projectId], references: [projectId])
+  assigneeUserId String
+  assignee       User       @relation("AssignedTasks", fields: [assigneeUserId], references: [userId])
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+}
+
+enum Role {
+  Admin
+  Member
+}
+
+enum TaskStatus {
+  ToDo
+  Active
+  Done
+}
