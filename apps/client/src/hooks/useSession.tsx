@@ -5,7 +5,7 @@ import type { SessionUser } from '@shared/types/user';
 type Session = {
   user: SessionUser | null;
   isLoading: boolean;
-  fetchCurrentUser: () => Promise<void>;
+  fetchCurrentUser: () => Promise<SessionUser | null>;
   login: (email: string, password: string) => Promise<SessionUser | null>;
   logout: () => Promise<boolean>;
 };
@@ -13,7 +13,7 @@ type Session = {
 const SessionContext = createContext<Session>({
   user: null,
   isLoading: true,
-  fetchCurrentUser: async () => {},
+  fetchCurrentUser: async () => null,
   login: async () => null,
   logout: async () => false,
 });
@@ -25,11 +25,17 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   const fetchCurrentUser = async () => {
     const { user } = await AuthAPI.getSession();
     setUser(user);
+    return user;
   };
 
   const login = async (email: string, password: string): Promise<SessionUser | null> => {
     const { user } = await AuthAPI.login(email, password);
     setUser(user);
+    // We need to do another round-trip to sync the session cookie
+    // between the server and the client. This seems redundant
+    // and dumb, but in lieu of more time to investigate,
+    // this is a good-enough workaround.
+    await fetchCurrentUser();
     return user;
   };
 

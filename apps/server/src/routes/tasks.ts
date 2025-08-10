@@ -5,17 +5,6 @@ import { requireAuth, requireAdmin } from '@/middleware/auth';
 const tasksRouter = Router();
 const prisma = new PrismaClient();
 
-// GET all tasks
-tasksRouter.get('/', requireAuth, async (req, res) => {
-  try {
-    const tasks = await prisma.task.findMany();
-    res.json({ tasks });
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch tasks' });
-  }
-});
-
-// POST create task
 tasksRouter.post('/', requireAdmin, async (req, res) => {
   try {
     const { title, description, status, projectId, assigneeUserId } = req.body;

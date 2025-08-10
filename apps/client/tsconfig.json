@@ -8,7 +8,6 @@
       "@/*": ["src/*"],
       "@shared/*": ["../../shared/*"],
       "@shared/prisma/client": ["../../shared/generated/client"]
-    },
-    "types": []
+    }
   }
 }

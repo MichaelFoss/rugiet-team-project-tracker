@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
@@ -11,31 +10,33 @@ type LoginFormValues = {
 
 export const LoginPage = () => {
   const navigate = useNavigate();
-  const { user, login } = useSession();
+  const { user, login, isLoading } = useSession();
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>();
 
-  useEffect(() => {
-    if (user !== null) {
-      navigate('/'); // already logged in
-    }
-  }, [navigate, user]);
+  const queryString = window.location.search;
+  const urlParams = new URLSearchParams(queryString);
+  const redirectUrl = urlParams.get('returnTo') || '/';
 
   const onSubmit = async (values: LoginFormValues) => {
     try {
-      const user = await login(values.email, values.password);
-      if (user !== null) {
-        navigate('/');
-      } else {
+      const loggedInUser = await login(values.email, values.password);
+      if (loggedInUser === null) {
         throw Error('Invalid credentials');
       }
+      console.log(`onSubmit: navigating to ${redirectUrl}`);
+      navigate(redirectUrl);
     } catch (err) {
       toast.error('Unexpected error occurred');
     }
   };
+
+  if (isLoading || !!user) {
+    return null;
+  }
 
   return (
     <div className="max-w-md mx-auto mt-20 p-6 border rounded">

@@ -11,11 +11,9 @@
     "strict": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["node", "express"],
-    "typeRoots": ["./src/types", "../../shared/types"],
     "sourceMap": true,
-    "declaration": true,
-    "declarationMap": true,
+    "declaration": false,
+    "declarationMap": false,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
     "verbatimModuleSyntax": true,
@@ -28,5 +26,6 @@
       "@shared/prisma/client": ["../../shared/generated/client"]
     }
   },
-  "include": ["**/*", "index.ts", "../../shared/**/*"]
+  "include": ["**/*", "index.ts", "../../shared/**/*"],
+  "exclude": ["dist", "node_modules"]
 }

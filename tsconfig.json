@@ -13,13 +13,11 @@
     "declarationMap": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
-    "verbatimModuleSyntax": true,
     "isolatedModules": true,
-    "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "paths": {
-      "@shared/*": ["./shared/*"],
-      "@shared/prisma/client": ["./shared/generated/client"]
+      "@shared/prisma/client": ["./shared/generated/client"],
+      "@shared/*": ["./shared/*"]
     }
   }
 }
