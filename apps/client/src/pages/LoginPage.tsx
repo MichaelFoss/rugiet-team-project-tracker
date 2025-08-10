@@ -2,6 +2,7 @@ import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { useSession } from '@/hooks/useSession';
+import { Button } from '@/components/Button';
 
 type LoginFormValues = {
   email: string;
@@ -27,7 +28,6 @@ export const LoginPage = () => {
       if (loggedInUser === null) {
         throw Error('Invalid credentials');
       }
-      console.log(`onSubmit: navigating to ${redirectUrl}`);
       navigate(redirectUrl);
     } catch (err) {
       toast.error('Unexpected error occurred');
@@ -43,8 +43,9 @@ export const LoginPage = () => {
       <h1 className="text-2xl mb-4 font-semibold">Login</h1>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <label>Email</label>
+          <label htmlFor="email">Email</label>
           <input
+            id="email"
             {...register('email', {
               required: 'Email is required',
               pattern: {
@@ -59,8 +60,9 @@ export const LoginPage = () => {
         </div>
 
         <div>
-          <label>Password</label>
+          <label htmlFor="password">Password</label>
           <input
+            id="password"
             {...register('password', { required: 'Password is required' })}
             type="password"
             className="w-full border px-3 py-2 rounded"
@@ -68,13 +70,9 @@ export const LoginPage = () => {
           {errors.password && <p className="text-red-500 text-sm">{errors.password.message}</p>}
         </div>
 
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded w-full"
-        >
+        <Button type="submit" variant="blue" disabled={isSubmitting} className="w-full">
           {isSubmitting ? 'Logging in...' : 'Login'}
-        </button>
+        </Button>
       </form>
     </div>
   );

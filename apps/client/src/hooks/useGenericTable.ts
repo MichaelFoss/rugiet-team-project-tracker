@@ -20,7 +20,7 @@ export function useGenericTable<TData>({
 }) {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState('');
   const [sorting, setSorting] = useState<SortingState>([]);
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export function useGenericTable<TData>({
 
     const filterParam = searchParams.get('filter');
     if (filterParam) {
-      setSearch(filterParam);
+      setFilter(filterParam);
     }
   }, []);
 
@@ -50,13 +50,13 @@ export function useGenericTable<TData>({
 
   useEffect(() => {
     const current = Object.fromEntries(searchParams.entries());
-    if (search.length > 0) {
-      current.filter = search;
+    if (filter.length > 0) {
+      current.filter = filter;
     } else {
       delete current.filter;
     }
     setSearchParams(current, { replace: true });
-  }, [search]);
+  }, [filter]);
 
   // Dynamically generate a fuzzyFilter using closure to capture searchKeys
   const fuzzyFilter = (row: any, _columnId: string, value: string): boolean => {
@@ -73,15 +73,15 @@ export function useGenericTable<TData>({
     columns,
     state: {
       sorting,
-      globalFilter: search,
+      globalFilter: filter,
     },
     onSortingChange: setSorting,
-    onGlobalFilterChange: setSearch,
+    onGlobalFilterChange: setFilter,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     globalFilterFn: fuzzyFilter,
   });
 
-  return { table, search, setSearch, sorting, setSorting };
+  return { table, filter, setFilter, sorting, setSorting };
 }

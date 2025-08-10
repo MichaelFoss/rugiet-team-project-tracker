@@ -1,7 +1,7 @@
-import type { User } from '@shared/prisma/client';
+import type { UserWithCountsWire } from '@shared/types/api';
 import { apiUrl } from '@/lib/api';
 
-async function getUsers(): Promise<User[]> {
+async function getUsers(): Promise<UserWithCountsWire[]> {
   const res = await fetch(apiUrl(`/users`), {
     method: 'GET',
     credentials: 'include',

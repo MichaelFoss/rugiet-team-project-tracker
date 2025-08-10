@@ -1,45 +1,29 @@
 import { useSession } from '@/hooks/useSession';
-import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Button } from '@/components/Button';
 
 export const HomePage = () => {
   const navigate = useNavigate();
-  const { user, logout } = useSession();
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
-  console.log({ user });
-
-  const onLogout = useCallback(async () => {
-    setIsLoggingOut(true);
-    await logout();
-  }, []);
-
-  const onLogin = useCallback(() => {
-    setIsLoggingOut(true);
-    navigate('/login');
-  }, []);
+  const { user } = useSession();
 
   return (
-    <div className="max-w-md mx-auto mt-20 p-6 border rounded">
-      <h1 className="text-2xl mb-4 font-semibold">Home</h1>
-      <p>{user ? 'Logged in' : 'Logged out'}</p>
-      {user === null && (
-        <button
-          type="button"
-          onClick={onLogin}
-          className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded w-full"
-        >
+    <div className="max-w-md mx-auto mt-20 p-6 border rounded shadow-lg text-center">
+      <h1 className="text-3xl font-bold mb-4">Rugiet Team Project Tracker</h1>
+      <p className="mb-6 text-gray-700">Manage your projects efficiently.</p>
+      {!user && (
+        <Button type="button" variant="blue" onClick={() => navigate('/login')}>
           Login
-        </button>
+        </Button>
       )}
-      {user !== null && (
-        <button
-          type="button"
-          onClick={onLogout}
-          disabled={isLoggingOut}
-          className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded w-full"
-        >
-          {isLoggingOut ? 'Logging out...' : 'Logout'}
-        </button>
+      {user && (
+        <div className="space-x-4">
+          <Button type="button" variant="blue" onClick={() => navigate('/projects')}>
+            Projects
+          </Button>
+          <Button type="button" variant="blue" onClick={() => navigate('/users')}>
+            Users
+          </Button>
+        </div>
       )}
     </div>
   );

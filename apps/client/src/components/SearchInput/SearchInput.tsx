@@ -23,17 +23,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
       {value && onClear && (
         <button
           onClick={onClear}
-          style={{
-            position: 'absolute',
-            right: '0.25rem',
-            top: '50%',
-            transform: 'translateY(-50%)',
-            background: 'transparent',
-            border: 'none',
-            cursor: 'pointer',
-            fontSize: '1.25rem',
-            lineHeight: 1,
-          }}
+          className="absolute right-1 top-1/2 -translate-y-1/2 bg-transparent border-none cursor-pointer text-xl leading-none"
           aria-label="Clear search"
         >
           ×

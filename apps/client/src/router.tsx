@@ -1,10 +1,12 @@
-import { useLocation, Navigate } from 'react-router-dom';
+import { useLocation, Navigate, Outlet } from 'react-router-dom';
 import { useSession } from '@/hooks/useSession';
 import { createBrowserRouter } from 'react-router-dom';
-import { LoginPage } from '@/pages/LoginPage';
-import { HomePage } from '@/pages/HomePage';
-import UsersPage from './pages/UsersPage';
+import { Header } from '@/components/Header/Header';
+import { HomePage, LoginPage, ProjectsPage, UsersPage } from '@/pages';
+import { ProjectDetailPage } from '@/pages/ProjectDetailPage';
 import type { JSX } from 'react';
+import { NotFoundPage } from './pages/404';
+import { TaskProvider } from '@/hooks/useTask';
 
 const LoginRoute = () => {
   const { user, isLoading } = useSession();
@@ -32,25 +34,66 @@ const ProtectedRoute = ({ element }: { element: JSX.Element }) => {
   }
 
   if (!user) {
-    const returnTo = encodeURIComponent(location.pathname + location.search);
-    return <Navigate to={`/login?returnTo=${returnTo}`} replace />;
+    // We have to implement something like this because
+    // logging a user out invalidates the session
+    // and causes a returnTo to appear, even if we don't
+    // want it to; this gives the option to not have it
+    const suppressReturnTo = Boolean(location.state && (location.state as any).suppressReturnTo);
+    if (suppressReturnTo) {
+      return <Navigate to="/login" replace />;
+    }
+    const current = location.pathname + location.search;
+    return <Navigate to={`/login?returnTo=${encodeURIComponent(current)}`} replace />;
   }
-
   return element;
 };
 
+const AppLayout = () => (
+  <>
+    <Header />
+    <main className="mx-auto max-w-6xl px-4 py-6">
+      <Outlet />
+    </main>
+  </>
+);
+
 const router = createBrowserRouter([
   {
-    path: '/',
-    element: <HomePage />,
-  },
-  {
-    path: '/login',
-    element: <LoginRoute />,
-  },
-  {
-    path: '/users',
-    element: <ProtectedRoute element={<UsersPage />} />,
+    element: <AppLayout />,
+    children: [
+      {
+        path: '/',
+        element: <HomePage />,
+      },
+      {
+        path: '/login',
+        element: <LoginRoute />,
+      },
+      {
+        path: '/projects',
+        element: <ProtectedRoute element={<ProjectsPage />} />,
+      },
+      {
+        path: '/projects/:projectId',
+        element: (
+          <ProtectedRoute
+            element={
+              <TaskProvider>
+                <ProjectDetailPage />
+              </TaskProvider>
+            }
+          />
+        ),
+      },
+      {
+        path: '/users',
+        element: <ProtectedRoute element={<UsersPage />} />,
+      },
+      {
+        path: '*',
+        element: <NotFoundPage />,
+      },
+    ],
   },
 ]);
 
