@@ -87,9 +87,6 @@ export function Header() {
                 <NavLink to="/projects" className={navLinkClass} onClick={closeMobile}>
                   Projects
                 </NavLink>
-                <NavLink to="/tasks" className={navLinkClass} onClick={closeMobile}>
-                  Tasks
-                </NavLink>
                 <NavLink to="/users" className={navLinkClass} onClick={closeMobile}>
                   Users
                 </NavLink>
