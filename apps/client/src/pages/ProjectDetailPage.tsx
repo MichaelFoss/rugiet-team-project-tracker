@@ -13,6 +13,7 @@ import { DragDropContext, type DropResult } from 'react-beautiful-dnd';
 import { useSession } from '@/hooks/useSession';
 import { Button } from '@/components/Button';
 import { ProjectDetailPageHeader } from './internal/ProjectDetailPageHeader';
+import { ToggleSwitch } from '@/components/ToggleSwitch';
 
 export const ProjectDetailPage = () => {
   const { user } = useSession();
@@ -22,6 +23,8 @@ export const ProjectDetailPage = () => {
   const [project, setProject] = useState<ProjectWire | null>(null);
   const [isLoading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+
+  const [showMineOnly, setShowMineOnly] = useState(false);
 
   useEffect(() => {
     if (!projectId) {
@@ -123,10 +126,12 @@ export const ProjectDetailPage = () => {
   const tasksByStatus = useMemo<Record<TaskStatus, TaskWire[]>>(() => {
     const grouped: Record<TaskStatus, TaskWire[]> = { ToDo: [], Active: [], Done: [] };
     for (const t of project?.tasks ?? []) {
-      grouped[t.status].push(t);
+      if (!showMineOnly || (showMineOnly && t.assignee.userId === user?.userId)) {
+        grouped[t.status].push(t);
+      }
     }
     return grouped;
-  }, [project?.tasks]);
+  }, [project?.tasks, showMineOnly]);
 
   const handleTaskConfirm = async (
     payload:
@@ -212,7 +217,17 @@ export const ProjectDetailPage = () => {
         }
         actions={canModify ? <Button onClick={openCreate}>New Task</Button> : null}
       />
-      {project?.description ? <p className="text-sm text-gray-600">{project.description}</p> : null}
+      <div className="flex justify-between">
+        {project?.description ? (
+          <p className="text-sm text-gray-600">{project.description}</p>
+        ) : null}
+        <ToggleSwitch
+          id="projectDetailPageOnlyMyTasksToggleSwitch"
+          label="Only My Tasks"
+          checked={showMineOnly}
+          onToggle={setShowMineOnly}
+        />
+      </div>
       <DragDropContext onDragEnd={onDragEnd}>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {columns.map((c) => (
