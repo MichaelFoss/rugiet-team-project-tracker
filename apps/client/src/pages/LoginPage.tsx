@@ -46,6 +46,7 @@ export const LoginPage = () => {
         <Input
           id="email"
           label="Email"
+          error={errors?.email?.message}
           {...register('email', {
             required: 'Email is required',
             pattern: {
@@ -59,6 +60,7 @@ export const LoginPage = () => {
         <Input
           id="password"
           label="Password"
+          error={errors?.password?.message}
           {...register('password', { required: 'Password is required' })}
           type="password"
         />
