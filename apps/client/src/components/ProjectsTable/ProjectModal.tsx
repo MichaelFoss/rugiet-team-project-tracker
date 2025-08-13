@@ -4,6 +4,7 @@ import type { ProjectInput, ProjectWire } from '@shared/types/api';
 import type { UserWithCountsWire } from '@shared/types/api';
 import { UsersAPI } from '@/lib/api/users';
 import { FormModal } from '@/components/Modal';
+import { Input } from '@/components/Input';
 
 type Mode = 'create' | 'edit';
 
@@ -79,14 +80,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
       onSubmit={handleSubmit((values) => onConfirm({ mode, input: values }))}
       disabled={isSubmitting}
     >
-      <div>
-        <label className="mb-1 block text-sm font-medium">Name</label>
-        <input
-          className="w-full rounded border px-3 py-2"
-          {...register('name', { required: 'Name is required' })}
-        />
-        {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>}
-      </div>
+      <Input
+        id="projectModalName"
+        label="Name"
+        error={errors.name && errors.name.message}
+        {...register('name', { required: 'Name is required' })}
+      />
       <div>
         <label className="mb-1 block text-sm font-medium">Description</label>
         <textarea

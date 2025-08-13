@@ -11,6 +11,7 @@ import type {
 import type { TaskModalMode } from '@/hooks/useTask';
 import { UsersAPI } from '@/lib/api/users';
 import { FormModal } from '@/components/Modal';
+import { Input } from '@/components/Input';
 
 interface TaskModalProps {
   isOpen: boolean;
@@ -172,14 +173,12 @@ export const TaskModal: React.FC<TaskModalProps> = ({
       onSubmit={onSubmit}
       disabled={isSubmitting}
     >
-      <div>
-        <label className="mb-1 block text-sm font-medium">Title</label>
-        <input
-          className="w-full rounded border px-3 py-2"
-          {...register('title', { required: 'Title is required' })}
-        />
-        {errors.title && <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>}
-      </div>
+      <Input
+        id="taskModalTitle"
+        label="Title"
+        error={errors.title && errors.title.message}
+        {...register('title', { required: 'Title is required' })}
+      />
 
       <div>
         <label className="mb-1 block text-sm font-medium">Description</label>

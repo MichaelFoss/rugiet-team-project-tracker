@@ -11,7 +11,6 @@ import type {
 interface TaskColumnProps {
   title: string;
   status: TaskStatus;
-  count?: number;
   tasks: TaskWire[];
   canDragTask: (t: TaskWire) => boolean;
 }
@@ -19,7 +18,6 @@ interface TaskColumnProps {
 export const TaskColumn: React.FC<TaskColumnProps> = ({
   title,
   status,
-  count = 0,
   tasks,
   canDragTask,
 }: TaskColumnProps) => {
@@ -27,7 +25,9 @@ export const TaskColumn: React.FC<TaskColumnProps> = ({
     <section className={`card flex min-h-[200px] flex-col`}>
       <header className="flex items-center justify-between border-b px-3 py-2">
         <h2 className="text-sm font-semibold text-gray-800">{title}</h2>
-        <span className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-700">{count}</span>
+        <span className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-700">
+          {tasks.length}
+        </span>
       </header>
       <Droppable
         droppableId={status}
