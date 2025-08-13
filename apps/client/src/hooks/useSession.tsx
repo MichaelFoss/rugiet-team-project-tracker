@@ -43,7 +43,7 @@ function sessionReducer(state: SessionState, action: SessionAction): SessionStat
       return { user: action.payload, isLoading: false };
     }
     case 'LOGIN_START': {
-      return { ...state, isLoading: true };
+      return { ...state, isLoading: false };
     }
     case 'LOGIN_SUCCESS': {
       return { user: action.payload, isLoading: false };

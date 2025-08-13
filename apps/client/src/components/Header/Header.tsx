@@ -52,7 +52,7 @@ export function Header() {
                 <NavLink to="/users" className={navLinkClass} onClick={closeMobile}>
                   Users
                 </NavLink>
-                <Button type="button" onClick={handleLogout} className="ml-2">
+                <Button type="button" variant="blue" onClick={handleLogout} className="ml-2">
                   Logout
                 </Button>
               </>
@@ -90,7 +90,7 @@ export function Header() {
                 <NavLink to="/users" className={navLinkClass} onClick={closeMobile}>
                   Users
                 </NavLink>
-                <Button type="button" onClick={handleLogout} className="text-left">
+                <Button type="button" variant="blue" onClick={handleLogout} className="text-left">
                   Logout
                 </Button>
               </>

@@ -31,7 +31,8 @@ export const LoginPage = () => {
       }
       navigate(redirectUrl);
     } catch (err) {
-      toast.error('Unexpected error occurred');
+      const msg = err instanceof Error ? err.message : 'Unexpected error occurred';
+      toast.error(msg);
     }
   };
 

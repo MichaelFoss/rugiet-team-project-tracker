@@ -19,7 +19,8 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "server": "yarn workspace @rugiet-team-project-tracker/server",
-    "client": "yarn workspace @rugiet-team-project-tracker/client"
+    "client": "yarn workspace @rugiet-team-project-tracker/client",
+    "clean": "rm -rf node_modules apps/client/node_modules apps/server/node_modules shared/generated"
   },
   "dependencies": {
     "@prisma/client": "^6.13.0"

@@ -33,7 +33,7 @@ yarn server db:seed
 
 > **Note:** The database install/uninstall scripts assume that `psql` and other Postgres binaries are available on your system `PATH`. If your Postgres installation is not on the `PATH`, you can override the binary locations by editing the scripts in `/apps/server/scripts/` as needed.
 
-Navigate to the app at http://localhost:5173/ (unless you changed the port[s] in the root `/.env` file).
+Navigate to the app at [http://localhost:5173/] (unless you changed the port[s] in the root `/.env` file).
 
 ## ✅ Feature Checklist
 
@@ -58,7 +58,7 @@ The app fulfills the original requirements of the assignment, including most opt
 
 ## Database Scripts
 
-To set up the local Postgres database using Homebrew defaults:
+To set up the local Postgres database and user:
 
 ```bash
 yarn workspace server db:install
@@ -88,8 +88,31 @@ To seed the database with default data:
 yarn workspace server db:seed
 ```
 
-## 🧱 Architectural Notes
+## Login, Users & Rights
 
+There are two types of users, Admins and Members. After seeding the DB, there will be two users (emails & passwords below):
+
+- Admin@localhost / `Admin`
+- Member@localhost / `Member`
+
+### Users
+
+Users are read-only for all users. There is no way to create new users.
+
+### Projects
+
+Projects can only be owned by Admins. New projects can be created by Admins only. All users can go into all projects to see tasks.
+
+### Tasks
+
+Tasks can be assigned to any user. While Admins have full CRUD rights to any task, Members can only update the status of the tasks that are assigned to them (by dragging and dropping).
+
+> ℹ️ This was an intentional design decision by me: Admins create the projects and the tasks, assign them to team members, and have the team members do the work. Giving more rights to Members is not difficult, but this was one interpretation of the requirements.
+
+## 🧱 Other Architectural Notes
+
+- **Refetching**: This app was small, and the requirements didn't call for lots of data. As such, things like pagination, caching, and optimized fetches were not necessary. For example, updating a task refetches the entire project on the Project Detail page. Future features or larger end users/data would necessitate a different approach.
+- **Assumptions**: Because the requirements were not clear on some things, some assumptions were made on implementaions. This app is just one interpretation of the requirements.
 - **Monorepo Layout**: This project uses a Yarn workspaces monorepo with separate `apps/client` and `apps/server` packages.
 - **Type Sharing**: Prisma types are generated to the root (`node_modules/.prisma/client`) to allow import from both client and server.
 - **Session Auth**: Session-based authentication is handled server-side via `express-session`, with login/logout endpoints under `/api/auth`.
@@ -101,6 +124,7 @@ yarn workspace server db:seed
 - **Environment Variables**: A root `.env` file is used for shared configuration (`SERVER_PORT`, `CLIENT_PORT`, etc.), with optional package-specific `.env` files.
 - **User Management**: Admins can view all Member users. Full user CRUD is a potential future enhancement.
 - **Components**: While there are several components that are reusable (Modal, Input, Button), several were left out because there was not enough use to warrant making them (textarea, select).
+- **Shared Types**: Instead of using Zod (which seemed like overkill for this small app), shared request & response types for API endpoints were dropped into `/shared`. This allowed the client _and_ the server to use the same Typescript types and helped enforce the common contract between them.
 
 ## ⚠️ Prisma Notes
 
@@ -124,9 +148,18 @@ This avoids workspace violations and ensures Prisma types are up to date.
 
 ## 🔧 Things to Polish
 
-1. Gate drop targets in drag-and-drop at the component level (instead of only validating in `onDragEnd`).
-2. Clean up prop types for `useGenericTable` to avoid `never`/type assertion hacks.
-3. Extract repeated PDP header/back button code into a reusable component.
-4. Finalize `TasksTable` page implementation.
-5. Remove `StrictMode` workaround for drag-and-drop if time allows (or replace with a library that supports it).
-6. Improve accessibility for modals and drag-and-drop interactions.
+There are a TON of things that could be added to improve this. Given the scope and the time, the things added seemed OK, but here are just a few items that could be future enhancements:
+
+1. Clean up prop types for `useGenericTable` to avoid `never`/type assertion hacks. This was good enough for now, but I would've liked a cleaner solution.
+2. Add a `TasksTable` and page.
+3. SSR.
+4. a11y.
+5. More mobile-first design (though it doesn't perform badly as-is!).
+6. Clean up animation for drag-and-drop (looks a little wonky at times).
+7. Use a better drag-and-drop library (`react-beautiful-dnd` is deprecated, and isn't supported under React 19's Strict Mode).
+8. Use better `ErrorBoundary` to catch things.
+9. CRUD functionality for Users.
+10. Suspense.
+11. A meta-framework (e.g. NextJS).
+12. Storybook for components.
+13. Testing (unit, integration, end-to-end, etc.).

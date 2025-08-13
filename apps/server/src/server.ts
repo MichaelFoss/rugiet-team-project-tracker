@@ -24,8 +24,6 @@ export const getApp = () => {
     }),
   );
 
-  console.log('CORS origin (server):', `http://localhost:${process.env.VITE_CLIENT_PORT}`);
-
   app.use(
     cors({
       origin: `http://localhost:${process.env.VITE_CLIENT_PORT}`,
