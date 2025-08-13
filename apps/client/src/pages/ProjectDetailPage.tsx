@@ -11,7 +11,8 @@ import type { ProjectWire } from '@shared/types/api';
 import { useTask } from '@/hooks/useTask';
 import { DragDropContext, type DropResult } from 'react-beautiful-dnd';
 import { useSession } from '@/hooks/useSession';
-import { Button, LinkButton } from '@/components/Button';
+import { Button } from '@/components/Button';
+import { ProjectDetailPageHeader } from './internal/ProjectDetailPageHeader';
 
 export const ProjectDetailPage = () => {
   const { user } = useSession();
@@ -179,14 +180,7 @@ export const ProjectDetailPage = () => {
     return (
       <div className="space-y-4">
         <div className="card p-4 space-y-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <LinkButton to="/projects" variant="white">
-                Back
-              </LinkButton>
-              <h1 className="text-xl font-semibold">Project</h1>
-            </div>
-          </div>
+          <ProjectDetailPageHeader backTo="/projects" title="Project" />
           <div>Loading…</div>
         </div>
       </div>
@@ -197,14 +191,7 @@ export const ProjectDetailPage = () => {
     return (
       <div className="space-y-4">
         <div className="card p-4 space-y-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <LinkButton to="/projects" variant="white">
-                Back
-              </LinkButton>
-              <h1 className="text-xl font-semibold">Project</h1>
-            </div>
-          </div>
+          <ProjectDetailPageHeader backTo="/projects" title="Project" />
           <div className="text-red-600">{error}</div>
         </div>
       </div>
@@ -213,22 +200,18 @@ export const ProjectDetailPage = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <LinkButton to="/projects" variant="white">
-            Back
-          </LinkButton>
-          <h1 className="text-xl font-semibold">
+      <ProjectDetailPageHeader
+        backTo="/projects"
+        title={
+          <>
             {project?.name ?? 'Project'}
             {project?.projectId ? (
               <span className="ml-2 text-gray-400 text-sm">#{project.projectId}</span>
             ) : null}
-          </h1>
-        </div>
-        <div className="flex items-center gap-2">
-          {canModify && <Button onClick={openCreate}>New Task</Button>}
-        </div>
-      </div>
+          </>
+        }
+        actions={canModify ? <Button onClick={openCreate}>New Task</Button> : null}
+      />
       {project?.description ? <p className="text-sm text-gray-600">{project.description}</p> : null}
       <DragDropContext onDragEnd={onDragEnd}>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
